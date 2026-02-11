@@ -1,0 +1,44 @@
+! =============================================================================
+! Project Astro — Cisco VG310 Running Config (Template)
+! =============================================================================
+! Adapt to your specific VG310 firmware version and port count.
+! This is a starting reference — not a drop-in config.
+! =============================================================================
+
+hostname VG310-ASTRO
+
+interface GigabitEthernet0/0
+ ip address 192.168.10.10 255.255.255.0
+ no shutdown
+
+voice service voip
+ allow-connections sip to sip
+
+voice register global
+ mode cme
+ max-dn 10
+ max-pool 10
+
+dial-peer voice 1000 voip
+ destination-pattern 1000
+ session target ipv4:192.168.10.20
+ codec g711ulaw
+
+dial-peer voice 1001 voip
+ destination-pattern 1001
+ session target ipv4:192.168.10.20
+ codec g711ulaw
+
+dial-peer voice 1002 voip
+ destination-pattern 1002
+ session target ipv4:192.168.10.20
+ codec g711ulaw
+
+voice-port 0/0/0
+ ! Analog phone port 1
+
+voice-port 0/0/1
+ ! Analog phone port 2
+
+sip-ua
+ transport udp
